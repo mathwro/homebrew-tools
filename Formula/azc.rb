@@ -5,23 +5,23 @@ class Azc < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/mathwro/azc/releases/download/v0.6.0/azc_0.6.0_darwin_arm64.tar.gz"
-      sha256 "468ae8ef1bea9691b48d5dcbe310c29a9a99b02d793fa31d957173a7fb79f426"
+      url "https://github.com/mathwro/azc/releases/download/v0.7.0/azc_0.7.0_darwin_arm64.tar.gz"
+      sha256 "012e8d4c3e1bbaa7e26cbda2f41a0d6b8f3b89c8e08f1a54e64edaf99b1999d8"
     end
     on_intel do
-      url "https://github.com/mathwro/azc/releases/download/v0.6.0/azc_0.6.0_darwin_amd64.tar.gz"
-      sha256 "ac8874f2f72f72c2bc32b8d4f7cc748440bb26e27fd0601ffafdbd7f1829b3be"
+      url "https://github.com/mathwro/azc/releases/download/v0.7.0/azc_0.7.0_darwin_amd64.tar.gz"
+      sha256 "fba7766e00e5b27d7288d4c757b3e65fded28b18abe5da9ca69afd1131c327aa"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mathwro/azc/releases/download/v0.6.0/azc_0.6.0_linux_arm64.tar.gz"
-      sha256 "9738f84c321c0bc6268bf61b9433f304d368c053379ab27f3161024d92c45aba"
+      url "https://github.com/mathwro/azc/releases/download/v0.7.0/azc_0.7.0_linux_arm64.tar.gz"
+      sha256 "4dbcfcfcff3a676607bf1914106e0aea060717f695fe1fa9f55e60466bbcab88"
     end
     on_intel do
-      url "https://github.com/mathwro/azc/releases/download/v0.6.0/azc_0.6.0_linux_amd64.tar.gz"
-      sha256 "dd551898363848320f55c6f3d081da864c4d625fbce6a805a7d6ebed7266fd1c"
+      url "https://github.com/mathwro/azc/releases/download/v0.7.0/azc_0.7.0_linux_amd64.tar.gz"
+      sha256 "dc76aac94b0a99a6efc537408e858af0a6210b5f6bbe62086189197746ad9e99"
     end
   end
 
