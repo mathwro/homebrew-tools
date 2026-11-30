@@ -5,23 +5,23 @@ class PimManager < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/mathwro/pim-manager/releases/download/v0.5.0/pim-manager_0.5.0_darwin_arm64.tar.gz"
-      sha256 "dce948a5395d70b4a3dd59dee40d043f75609465d394e8c295555f175c487350"
+      url "https://github.com/mathwro/pim-manager/releases/download/v0.6.0/pim-manager_0.6.0_darwin_arm64.tar.gz"
+      sha256 "1721f0e9c92f2e3acf7f1ae9747af7a087aa03484453ec14642167d36f697b58"
     end
     on_intel do
-      url "https://github.com/mathwro/pim-manager/releases/download/v0.5.0/pim-manager_0.5.0_darwin_amd64.tar.gz"
-      sha256 "895f2b1cbfb2e5eb5ae54913e53e2c887d7a0de273cd1940f0ff303a1b74cfb2"
+      url "https://github.com/mathwro/pim-manager/releases/download/v0.6.0/pim-manager_0.6.0_darwin_amd64.tar.gz"
+      sha256 "770e530c59dd27bb7ad30d2c34fdc1f35ee8a33b3f1078728f80ee0aaefd2050"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mathwro/pim-manager/releases/download/v0.5.0/pim-manager_0.5.0_linux_arm64.tar.gz"
-      sha256 "1a393e66cb41fd84fc91d5df9b25823418923699ef3e6ca2411dcdb02f6a877d"
+      url "https://github.com/mathwro/pim-manager/releases/download/v0.6.0/pim-manager_0.6.0_linux_arm64.tar.gz"
+      sha256 "408f3f81901c976782ac8402718cfe2d26a203a7d6b25c7312380b51999d6b98"
     end
     on_intel do
-      url "https://github.com/mathwro/pim-manager/releases/download/v0.5.0/pim-manager_0.5.0_linux_amd64.tar.gz"
-      sha256 "cf1bbbba1a59184358f5874cfcbdd78c056742624b5c5a1687e1b472eee57410"
+      url "https://github.com/mathwro/pim-manager/releases/download/v0.6.0/pim-manager_0.6.0_linux_amd64.tar.gz"
+      sha256 "2662a19a3416b16922e57b3d642b8701b60eec09f29ea90db0aa4ed564604c12"
     end
   end
 
