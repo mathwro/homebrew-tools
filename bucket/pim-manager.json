@@ -1,16 +1,16 @@
 {
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "TUI for activating Microsoft PIM assignments",
     "homepage": "https://github.com/mathwro/pim-manager",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mathwro/pim-manager/releases/download/v0.5.0/pim-manager_0.5.0_windows_amd64.zip",
-            "hash": "248336a2f2987e6741a790c4361ccb0008e66be761b3ff03ff6d3a5a6792c1d4"
+            "url": "https://github.com/mathwro/pim-manager/releases/download/v0.6.0/pim-manager_0.6.0_windows_amd64.zip",
+            "hash": "b278f134cf04cf87b1d6a679cd8700e037020eb110fc44f289f6089407e69bc2"
         },
         "arm64": {
-            "url": "https://github.com/mathwro/pim-manager/releases/download/v0.5.0/pim-manager_0.5.0_windows_arm64.zip",
-            "hash": "b9c84f052071b3c3e785f4d9a7fc5f5585e50867741bb5bdf360e25800f1afd9"
+            "url": "https://github.com/mathwro/pim-manager/releases/download/v0.6.0/pim-manager_0.6.0_windows_arm64.zip",
+            "hash": "cb7ce3088030bf75777d6678ecb6ab89023cc94c8622003da7ba64ed9ee31750"
         }
     },
     "bin": "pim-manager.exe",
