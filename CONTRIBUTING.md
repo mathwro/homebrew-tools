@@ -35,11 +35,31 @@ For a supported language, onboarding is data rather than a copied release implem
 1. Add the allowlisted distribution definition under `packages/<package>.yml`.
 2. Add a schema-1 `release.json` to the source repository. Select the `go` or `rust` adapter, the stable package and binary names, and only typed adapter options. Go tools may map version, commit, and date linker symbols; Rust tools use `Cargo.toml` as the release version source.
 3. Copy the thin `Release` caller shown in `README.md`. Do not copy build, archive, checksum, publication, or dispatch steps.
-4. Create the protected `release` environment and the `DISTRIBUTION_DISPATCH_TOKEN` repository secret.
-5. Merge central adapter changes before the caller, then exercise an annotated tag through `workflow_dispatch` with `dry_run: true`.
+4. Create the protected `release` environment. Merge the central package definition and any adapter changes, then [sync the distribution secret](#sync-the-distribution-secret) for this package only.
+5. Merge the caller, then exercise an annotated tag through `workflow_dispatch` with `dry_run: true`.
 6. Push an annotated stable tag only after the dry run passes all six native target jobs.
 
 `scripts/source_release.py` is the typed adapter boundary. It rejects unknown configuration fields, path traversal, mixed adapters, and arbitrary build commands. A new language is implemented and tested once in that driver and `.github/workflows/release-tool.yml`; individual tools never carry language-specific release scripts.
+
+## Sync the distribution secret
+
+Use PowerShell 7, the [Bitwarden CLI](https://bitwarden.com/help/cli/) (`bw`) and [GitHub CLI](https://cli.github.com/manual/gh_secret_set) (`gh`). Sign in with `gh auth login` as needed. Your GitHub account needs permission to manage Actions secrets on the source repositories.
+
+From a trusted `homebrew-tools` checkout, confirm `packages/<package>.yml` names the intended source repository. Run this in your terminal, substituting the **package name**:
+
+```powershell
+./scripts/sync-distribution-secret.ps1 scaffold
+```
+
+Answer any login, two-step or unlock prompts directly in Bitwarden CLI. The script logs out if it logged in, locks the vault if it unlocked it, and preserves an already unlocked session. Cleanup runs even on failure. Bitwarden is only used locally, never by release jobs.
+
+The script refreshes the vault, checks that the PAT authenticates as `mathwro`, then sends it over stdin to `gh secret set`. This creates or replaces `DISTRIBUTION_DISPATCH_TOKEN`. The identity check does not verify repository permissions. Check the secret name with `gh secret list --repo mathwro/scaffold` and confirm dispatch on the next stable release.
+
+### First setup or rotation only
+
+1. [Open the prefilled fine-grained PAT form](https://github.com/settings/personal-access-tokens/new?name=Distribution%20Dispatch&target_name=mathwro&contents=write&expires_in=365). Choose **Only select repositories** → **mathwro/homebrew-tools**, not the source tools. Verify **Contents: Read and write** for `repository_dispatch`, choose an expiry and generate the token.
+2. Save it as the **password** of a single Bitwarden Login named `GitHub Distribution Dispatch`. Record the expiry. For rotation, update the existing item rather than creating a duplicate.
+3. Review the destinations in `packages/*.yml`. Use `./scripts/sync-distribution-secret.ps1 -All` in place of the single-package command above. This overwrites the secret on every registered source repository. If a write fails, earlier updates remain; fix the failure and rerun before revoking the old token.
 
 ## Upstream release contract
 

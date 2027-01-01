@@ -25,6 +25,7 @@ Inspect these files from the current `main` branch before editing:
 - `mathwro/homebrew-tools/.github/workflows/notify-release.yml`
 - `mathwro/homebrew-tools/.github/workflows/lint-workflows.yml`
 - `mathwro/homebrew-tools/scripts/source_release.py`
+- `mathwro/homebrew-tools/scripts/sync-distribution-secret.ps1`
 - `mathwro/homebrew-tools/packages/pim-manager.yml`
 - `mathwro/homebrew-tools/packages/azc.yml`
 - `mathwro/homebrew-tools/CONTRIBUTING.md`
@@ -297,19 +298,20 @@ Completion criterion: source checks pass, central checks pass, the host archive 
 
 ## Step 8: Verify repository settings and deployment order
 
-Inspect GitHub settings with `gh` where access permits. Never print or request secret values.
+Inspect GitHub settings with `gh` where access permits. Never print or request the PAT, Bitwarden master password or session key.
 
 Required source-repository settings:
 
 - protected `main` with ordinary CI and `Workflow Lint` required;
 - protected `release` environment with required reviewer approval;
-- repository secret `DISTRIBUTION_DISPATCH_TOKEN`, containing a fine-grained token restricted to `mathwro/homebrew-tools` with permission to create repository dispatch events.
+- Actions repository secret `DISTRIBUTION_DISPATCH_TOKEN`, provisioned locally from Bitwarden, not fetched at release time.
 
-If the environment or secret is absent and cannot be configured through current credentials, report the exact missing setting and the command/UI action required. Do not weaken the workflow to bypass it.
+Check `gh secret list --repo OWNER/REPOSITORY --app actions --json name`. Leave an existing secret alone. If the check fails, report the access problem rather than assuming the secret is missing. If the environment or secret cannot be configured, report the exact missing setting and command/UI action required. Do not weaken the workflow to bypass it.
 
 Deploy in this order:
 
 1. Merge any new central adapter and package-definition changes into `homebrew-tools`.
+   If the secret is missing, verify `packages/PACKAGE.yml` points to the source `origin` from Step 1. From the trusted, updated `homebrew-tools` checkout run `./scripts/sync-distribution-secret.ps1 PACKAGE` in PowerShell 7, substituting the package name. The script handles Bitwarden login, unlock and cleanup. If authentication is needed, have the operator run the exact single-package command in their own terminal and answer Bitwarden's prompts there. See “Sync the distribution secret” in `CONTRIBUTING.md`. Never use `-All` or mint a new PAT for onboarding. Recheck the secret name before proceeding.
 2. Merge the source-repository onboarding.
 3. Push an annotated prerelease tag and require all six dry-run target jobs plus staging to pass.
 4. For Rust, restore/set the intended stable `Cargo.toml` version before the stable tag.
