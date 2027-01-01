@@ -34,7 +34,7 @@ jobs:
 
 The typed adapters deliberately do not accept repository-provided shell commands. Supported Go or Rust tools onboard through configuration only; supporting another language means adding and testing one adapter here, after which tools using that language need no workflow redesign. `.github/workflows/lint-workflows.yml` centralizes workflow linting, and `.github/workflows/notify-release.yml` is the separately reusable canonical handoff.
 
-The caller needs one repository secret, `DISTRIBUTION_DISPATCH_TOKEN`, containing a fine-grained token restricted to this repository with permission to send repository dispatches. Merge shared-workflow and adapter changes here before updating consumer references to `@main`.
+[Sync `DISTRIBUTION_DISPATCH_TOKEN` from Bitwarden](CONTRIBUTING.md#sync-the-distribution-secret) once when onboarding a tool. Releases use the GitHub Actions secret and do not need vault access. Merge shared-workflow and adapter changes here before updating consumer references to `@main`.
 
 ## Scoop
 
