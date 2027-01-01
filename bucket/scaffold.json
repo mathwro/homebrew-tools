@@ -1,0 +1,30 @@
+{
+    "version": "0.1.0",
+    "description": "Create projects from built-in or personal templates",
+    "homepage": "https://github.com/mathwro/scaffold",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mathwro/scaffold/releases/download/v0.1.0/scaffold_0.1.0_windows_amd64.zip",
+            "hash": "6eb177e36194df5d56d35b40c2978f5e495b194cfff540695a6a45dfaa453851"
+        },
+        "arm64": {
+            "url": "https://github.com/mathwro/scaffold/releases/download/v0.1.0/scaffold_0.1.0_windows_arm64.zip",
+            "hash": "beea7fb7d4070647f4dab47526a1d921309a59c457175112bca8e73054cd6b97"
+        }
+    },
+    "bin": "scaffold.exe",
+    "checkver": {
+        "github": "https://github.com/mathwro/scaffold"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mathwro/scaffold/releases/download/v$version/scaffold_$version_windows_amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/mathwro/scaffold/releases/download/v$version/scaffold_$version_windows_arm64.zip"
+            }
+        }
+    }
+}
