@@ -48,8 +48,20 @@ function Get-DistributionToken {
 
         bw sync --nointeraction | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'Bitwarden sync failed.' }
-        $token = bw get password 'GitHub Distribution Dispatch' --nointeraction
-        if ($LASTEXITCODE -ne 0 -or $token -isnot [string] -or $token -cnotmatch '\Agithub_pat_[A-Za-z0-9_]+\z') {
+        # bw get rejects ambiguous searches, but a single match can be a substring.
+        $name = 'GitHub Distribution Dispatch'
+        $raw = bw get item $name --nointeraction
+        if ($LASTEXITCODE -ne 0) { throw "Could not resolve a unique Bitwarden item named '$name'." }
+        try {
+            $item = $raw | ConvertFrom-Json
+        } catch {
+            throw 'Invalid Bitwarden item response.'
+        }
+        if ($item -isnot [pscustomobject] -or $item.name -cne $name -or $item.type -ne 1) {
+            throw "Expected a Bitwarden Login named exactly '$name'."
+        }
+        $token = $item.login.password
+        if ($token -isnot [string] -or $token -cnotmatch '\Agithub_pat_[A-Za-z0-9_]+\z') {
             throw 'Expected one fine-grained PAT in the GitHub Distribution Dispatch login in Bitwarden.'
         }
         return $token
