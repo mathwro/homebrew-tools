@@ -11,6 +11,7 @@ Package metadata is generated only after an upstream stable `vMAJOR.MINOR.PATCH`
 | `azc` | Fast subscription context switcher for Azure CLI | [mathwro/azc](https://github.com/mathwro/azc) | MIT | AMD64, ARM64 | Intel, Apple Silicon | AMD64, ARM64 |
 | `pim-manager` | TUI for activating Microsoft PIM assignments | [mathwro/pim-manager](https://github.com/mathwro/pim-manager) | MIT | AMD64, ARM64 | Intel, Apple Silicon | AMD64, ARM64 |
 | `nwcli` | Network CLI Toolbox | [mathwro/nwcli](https://github.com/mathwro/nwcli) | MIT | AMD64, ARM64 | Intel, Apple Silicon | AMD64, ARM64 |
+| `scaffold` | Create projects from built-in or personal templates | [mathwro/scaffold](https://github.com/mathwro/scaffold) | MIT | pending release | pending release | pending release |
 
 The hosted CI matrix performs real installs on Windows AMD64/ARM64, macOS Intel/ARM64, and Linux AMD64/ARM64 after metadata exists. A missing runner or failed target blocks its matrix check and therefore blocks automatic merge; syntax-only checks never count as install coverage.
 
@@ -45,7 +46,7 @@ scoop install mathwro/azc
 scoop update azc
 ```
 
-Replace `azc` with `pim-manager` or `nwcli`.
+Replace `azc` with `pim-manager`, `nwcli` or `scaffold`.
 
 ## Homebrew
 
@@ -57,7 +58,7 @@ brew install mathwro/tools/azc
 brew upgrade mathwro/tools/azc
 ```
 
-Replace `azc` with `pim-manager` or `nwcli`. Fully qualified formula names avoid granting trust to the entire tap.
+Replace `azc` with `pim-manager`, `nwcli` or `scaffold`. Fully qualified formula names avoid granting trust to the entire tap.
 
 ## Troubleshooting
 
