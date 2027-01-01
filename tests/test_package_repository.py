@@ -127,7 +127,7 @@ class PackageRepositoryTests(unittest.TestCase):
     def test_checked_in_definitions_are_valid_and_collision_free(self) -> None:
         packages = validate_definitions()
         self.assertEqual(
-            [package.name for package in packages], ["azc", "nwcli", "pim-manager"]
+            [package.name for package in packages], ["azc", "nwcli", "pim-manager", "scaffold"]
         )
 
     def test_stable_semver_is_strict(self) -> None:
