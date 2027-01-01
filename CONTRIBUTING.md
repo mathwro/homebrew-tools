@@ -43,19 +43,15 @@ For a supported language, onboarding is data rather than a copied release implem
 
 ## Sync the distribution secret
 
-Use PowerShell 7, the [Bitwarden CLI](https://bitwarden.com/help/cli/) (`bw`) and [GitHub CLI](https://cli.github.com/manual/gh_secret_set) (`gh`). Sign in once with `bw login` and `gh auth login` as needed. Your `gh` account needs permission to manage Actions secrets on the source repositories. Bitwarden is only used locally, never by release jobs.
+Use PowerShell 7, the [Bitwarden CLI](https://bitwarden.com/help/cli/) (`bw`) and [GitHub CLI](https://cli.github.com/manual/gh_secret_set) (`gh`). Sign in with `gh auth login` as needed. Your GitHub account needs permission to manage Actions secrets on the source repositories.
 
-From a trusted `homebrew-tools` checkout, confirm `packages/<package>.yml` names the intended source repository. Unlock the CLI in your own terminal and sync by **package name**:
+From a trusted `homebrew-tools` checkout, confirm `packages/<package>.yml` names the intended source repository. Run this in your terminal, substituting the **package name**:
 
 ```powershell
-$env:BW_SESSION = bw unlock --raw
-try {
-    ./scripts/sync-distribution-secret.ps1 scaffold
-} finally {
-    bw lock
-    Remove-Item Env:BW_SESSION -ErrorAction SilentlyContinue
-}
+./scripts/sync-distribution-secret.ps1 scaffold
 ```
+
+Answer any login, two-step or unlock prompts directly in Bitwarden CLI. The script logs out if it logged in, locks the vault if it unlocked it, and preserves an already unlocked session. Cleanup runs even on failure. Bitwarden is only used locally, never by release jobs.
 
 The script refreshes the vault, checks that the PAT authenticates as `mathwro`, then sends it over stdin to `gh secret set`. This creates or replaces `DISTRIBUTION_DISPATCH_TOKEN`. The identity check does not verify repository permissions. Check the secret name with `gh secret list --repo mathwro/scaffold` and confirm dispatch on the next stable release.
 

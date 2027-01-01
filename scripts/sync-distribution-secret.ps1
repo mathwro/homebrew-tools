@@ -24,19 +24,57 @@ $repositories = foreach ($file in Get-ChildItem "$PSScriptRoot/../packages" -Fil
 }
 if (-not $repositories) { throw 'No matching package in packages/*.yml.' }
 
-bw sync --nointeraction | Out-Null
-if ($LASTEXITCODE -ne 0) { throw 'Bitwarden sync failed. Check your CLI login and unlock the vault.' }
-$pat = bw get password 'GitHub Distribution Dispatch' --nointeraction
-if ($LASTEXITCODE -ne 0 -or $pat -isnot [string] -or $pat -cnotmatch '\Agithub_pat_[A-Za-z0-9_]+\z') {
-    throw 'Expected one fine-grained PAT in the GitHub Distribution Dispatch login in Bitwarden.'
+function Get-DistributionToken {
+    $status = bw status --nointeraction | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0) { throw 'Could not check Bitwarden CLI status.' }
+    $auth = switch ($status.status) {
+        'unauthenticated' { 'login' }
+        'locked' { 'unlock' }
+        'unlocked' { $null }
+        default { throw 'Unknown Bitwarden CLI status.' }
+    }
+
+    $cleanup = $null
+    try {
+        if ($auth) {
+            $session = bw $auth --raw
+            if ($LASTEXITCODE -ne 0) { throw "Bitwarden $auth failed." }
+            $cleanup = if ($auth -eq 'login') { 'logout' } else { 'lock' }
+            if ($session -isnot [string] -or [string]::IsNullOrWhiteSpace($session)) {
+                throw "Bitwarden $auth did not return a session key."
+            }
+            $env:BW_SESSION = $session
+        }
+
+        bw sync --nointeraction | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'Bitwarden sync failed.' }
+        $token = bw get password 'GitHub Distribution Dispatch' --nointeraction
+        if ($LASTEXITCODE -ne 0 -or $token -isnot [string] -or $token -cnotmatch '\Agithub_pat_[A-Za-z0-9_]+\z') {
+            throw 'Expected one fine-grained PAT in the GitHub Distribution Dispatch login in Bitwarden.'
+        }
+        return $token
+    } finally {
+        if ($cleanup) {
+            bw $cleanup --nointeraction | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "Bitwarden $cleanup failed. Run 'bw $cleanup' manually." }
+        }
+    }
 }
 
-# Validate the PAT separately; gh must keep using the operator's own credentials.
-$user = Invoke-RestMethod https://api.github.com/user -Authentication Bearer -Token (ConvertTo-SecureString $pat -AsPlainText -Force)
-if ($user.login -ne 'mathwro') { throw 'The distribution PAT must belong to mathwro.' }
+$previousSession = $env:BW_SESSION
+try {
+    $pat = Get-DistributionToken
+    # Keep even a caller-owned vault session out of gh's environment.
+    Remove-Item Env:BW_SESSION -ErrorAction SilentlyContinue
+    $user = Invoke-RestMethod https://api.github.com/user -Authentication Bearer -Token (ConvertTo-SecureString $pat -AsPlainText -Force)
+    if ($user.login -ne 'mathwro') { throw 'The distribution PAT must belong to mathwro.' }
 
-foreach ($repository in $repositories) {
-    $pat | gh secret set DISTRIBUTION_DISPATCH_TOKEN --repo "github.com/$repository" --app actions
-    if ($LASTEXITCODE -ne 0) { throw "Could not set the secret on $repository. Sync stopped." }
-    Write-Output "Updated DISTRIBUTION_DISPATCH_TOKEN on $repository."
+    foreach ($repository in $repositories) {
+        $pat | gh secret set DISTRIBUTION_DISPATCH_TOKEN --repo "github.com/$repository" --app actions
+        if ($LASTEXITCODE -ne 0) { throw "Could not set the secret on $repository. Sync stopped." }
+        Write-Output "Updated DISTRIBUTION_DISPATCH_TOKEN on $repository."
+    }
+} finally {
+    $pat = $null
+    $env:BW_SESSION = $previousSession
 }

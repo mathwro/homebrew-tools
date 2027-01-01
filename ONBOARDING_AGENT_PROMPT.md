@@ -311,7 +311,7 @@ Check `gh secret list --repo OWNER/REPOSITORY --app actions --json name`. Leave 
 Deploy in this order:
 
 1. Merge any new central adapter and package-definition changes into `homebrew-tools`.
-   If the secret is missing, verify `packages/PACKAGE.yml` points to the source `origin` from Step 1. From the trusted, updated `homebrew-tools` checkout run `./scripts/sync-distribution-secret.ps1 PACKAGE` in PowerShell 7 with an authorized, unlocked Bitwarden CLI session. Substitute the package name, not a repository URL. If the vault is unavailable, give the operator the exact single-package command and point to “Sync the distribution secret” in `CONTRIBUTING.md`. Never use `-All` or mint a new PAT for onboarding. Recheck the secret name before proceeding.
+   If the secret is missing, verify `packages/PACKAGE.yml` points to the source `origin` from Step 1. From the trusted, updated `homebrew-tools` checkout run `./scripts/sync-distribution-secret.ps1 PACKAGE` in PowerShell 7, substituting the package name. The script handles Bitwarden login, unlock and cleanup. If authentication is needed, have the operator run the exact single-package command in their own terminal and answer Bitwarden's prompts there. See “Sync the distribution secret” in `CONTRIBUTING.md`. Never use `-All` or mint a new PAT for onboarding. Recheck the secret name before proceeding.
 2. Merge the source-repository onboarding.
 3. Push an annotated prerelease tag and require all six dry-run target jobs plus staging to pass.
 4. For Rust, restore/set the intended stable `Cargo.toml` version before the stable tag.
